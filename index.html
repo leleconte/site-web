@@ -1,0 +1,176 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const ContautoDueApp());
+}
+
+class ContautoDueApp extends StatelessWidget {
+  const ContautoDueApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Contauto Due',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        primaryColor: const Color(0xFF003366), // Blu Istituzionale
+        scaffoldBackgroundColor: const Color(0xFF121212), // Dark Design
+        cardTheme: CardTheme(
+          color: const Color(0xFF1E1E1E),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        ),
+      ),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  // Database JSON simulato (Efficienza e Persistenza)
+  final List<Map<String, dynamic>> autoShowroom = [
+    {
+      "modello": "Nuova Peugeot 3008",
+      "marca": "Peugeot",
+      "prezzo": "Da €350/mese",
+      "sede": "Teverola",
+      "img": "🚗", 
+      "tag": "Ibrida"
+    },
+    {
+      "modello": "Citroën C3",
+      "marca": "Citroën",
+      "prezzo": "Da €129/mese",
+      "sede": "San Marco",
+      "img": "🚙",
+      "tag": "Best Seller"
+    },
+    {
+      "modello": "BYD Atto 3",
+      "marca": "BYD",
+      "prezzo": "Incentivi Statali",
+      "sede": "Teverola",
+      "img": "⚡",
+      "tag": "Full Electric"
+    }
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("CONTAUTO DUE", style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2)),
+        centerTitle: true,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Selettore Sedi
+              const Text("LE NOSTRE SEDI", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.blueAccent)),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  _buildSedeChip("Teverola (S.S. 7 bis)", true),
+                  const SizedBox(width: 10),
+                  _buildSedeChip("San Marco (S.P. 335)", false),
+                ],
+              ),
+              const SizedBox(height: 30),
+              
+              // Vetrina Auto
+              const Text("SHOWROOM DIGITAL LAB", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 15),
+              ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: autoShowroom.length,
+                itemBuilder: (context, index) {
+                  final auto = autoShowroom[index];
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 20),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.all(15),
+                      leading: Text(auto['img'], style: const TextStyle(fontSize: 40)),
+                      title: Text(auto['modello'], style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("${auto['marca']} - ${auto['sede']}"),
+                          const SizedBox(height: 5),
+                          Text(auto['prezzo'], style: const TextStyle(color: Colors.greenAccent, fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                      trailing: const Icon(Icons.arrow_forward_ios, color: Colors.blueAccent),
+                    ),
+                  );
+                },
+              ),
+              
+              // Sezione Officina / Service
+              const SizedBox(height: 20),
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.blueAccent.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: Colors.blueAccent),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text("ASSISTENZA E SERVICE", style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text("Prenota il tuo tagliando"),
+                      ],
+                    ),
+                    ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
+                      child: const Text("PRENOTA"),
+                    )
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.black,
+        selectedItemColor: Colors.blueAccent,
+        unselectedItemColor: Colors.white54,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.directions_car), label: 'Auto'),
+          BottomNavigationBarItem(icon: Icon(Icons.calendar_month), label: 'Service'),
+          BottomNavigationBarItem(icon: Icon(Icons.info), label: 'Contatti'),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSedeChip(String label, bool active) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: active ? Colors.blueAccent : Colors.transparent,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.blueAccent),
+      ),
+      child: Text(label, style: TextStyle(fontSize: 12, color: active ? Colors.white : Colors.blueAccent)),
+    );
+  }
+}
